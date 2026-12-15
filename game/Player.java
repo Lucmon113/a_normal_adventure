@@ -10,6 +10,7 @@ public class Player {
     boolean canteenFilled = false;
     boolean hasLongRope = false;
     boolean dehydrated = false;
+    boolean hasDragonEgg = false;
 
     void resetForNewLoop() {
         inventory = new Inventory();
@@ -23,6 +24,7 @@ public class Player {
         canteenFilled = false;
         hasLongRope = false;
         dehydrated = false;
+        hasDragonEgg = false;
     }
 
     boolean hasRope() {
