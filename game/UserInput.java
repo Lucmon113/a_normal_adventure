@@ -23,4 +23,7 @@ public class UserInput {
             System.out.println();
         }
     }
+    public static String raw() {
+        return scanner.nextLine();
+    }
 }

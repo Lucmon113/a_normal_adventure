@@ -14,10 +14,18 @@ public class Main {
     void startLoop() {
         player.resetForNewLoop();
         System.out.println("\nWhile walking through the forest, you find a cave, do you go in? [Y][N]");
-        if (UserInput.yesNo()) {
+        String input = UserInput.raw().trim().toLowerCase();
+        if (input.equals("norixius")) {
+            dragonEgg();
+            return;
+        }
+        if (input.equals("y")) {
             enterCave();
-        } else {
+        } else if (input.equals("n")) {
             returnToTown();
+        } else {
+            System.out.println("Invalid input. Please enter Y or N.");
+            startLoop();
         }
     }
 
@@ -43,11 +51,9 @@ public class Main {
         if (state.loopDisabled && state.diedSinceDisable) {
             System.out.println("\nYou feel as if you are in danger.");
         }
-
         System.out.println("\nAs your eyes adjust to the darkness, you spot a FLASHLIGHT lying near the rubble.");
         System.out.println("Deeper in, the passage continues into total darkness.");
         System.out.println("Pick up the flashlight [E] or leave it behind [Q]?");
-
         if (UserInput.choice("E", "Q").equals("E")) {
             if (player.inventory.add("Flashlight")) {
                 System.out.println("It clicks on -- weak, but working.");
@@ -55,13 +61,11 @@ public class Main {
         } else {
             System.out.println("\nYou leave the flashlight behind and walk slowly into the dark.");
         }
-
         approachSign();
     }
 
     void approachSign() {
         System.out.println("\nA short way ahead, the passage splits. An old wooden sign stands at the fork.");
-
         if (player.inventory.has("Flashlight")) {
             System.out.println("In the flashlight beam you can read it clearly:");
             System.out.println("  \"BUNKER TO THE RIGHT -- AUTHORIZED PERSONNEL ONLY\"");
@@ -71,7 +75,6 @@ public class Main {
             System.out.println("  \"BUNKER ---- RIGHT\"");
             System.out.println("  \"CAVE ------ AREA --- LEFT\"");
         }
-
         System.out.println("\nWhich way? [1] = left (cave)   [2] = right (bunker)");
         if (UserInput.choice("1", "2").equals("1")) {
             stage2bCaveSystem();
@@ -84,10 +87,8 @@ public class Main {
         System.out.println("\nThe left passage narrows. The walls are slick with moisture.");
         System.out.println("The air is damp and cold. Somewhere ahead, you hear the sound of water.");
         System.out.println("Your leg throbs with every step.");
-
         System.out.println("\nA pool of still water lies ahead, fed by a thin trickle from the rocks.");
         System.out.println("You're thirsty. The water looks clean enough.");
-
         if (player.inventory.has("Flashlight")) {
             System.out.println("Your flashlight beam sweeps across the pool --");
             System.out.println("and catches something. Two pale points of light, just beneath the surface.");
@@ -209,10 +210,8 @@ public class Main {
         System.out.println("a desk, a dead monitor, a rack of empty clipboards.");
         System.out.println("The corridor continues past it into darkness.");
         System.out.println("\n[1] Enter the security post   [2] Pass it by");
-
         if (UserInput.choice("1", "2").equals("1")) {
             System.out.println("\nYou step inside. Dust sheets everything.");
-
             if (player.inventory.has("Flashlight")) {
                 System.out.println("Your beam catches a drawer hanging open beneath the desk.");
                 System.out.println("Inside: a small set of KEYS and an empty CANTEEN.");
@@ -263,7 +262,6 @@ public class Main {
 
         System.out.println("The door gives with a groan. Inside: an overturned cot, a smashed cabinet.");
         System.out.println("On the floor, half under the cot, you spot a roll of BANDAGES.");
-
         System.out.println("\n[E] Take the bandages   [Q] Leave them");
         if (!UserInput.choice("E", "Q").equals("E")) {
             System.out.println("\nYou leave the bandages where they lie.");
@@ -330,7 +328,6 @@ public class Main {
                 System.out.println("\nYou set the keys down on the bench. Someone else's problem now.");
             }
         }
-
         armory();
     }
 
@@ -338,12 +335,10 @@ public class Main {
         System.out.println("\nAt the end of the corridor, a reinforced door marked ARMORY.");
         System.out.println("It's already ajar. Inside, racks of empty weapon mounts line the walls.");
         System.out.println("On a shelf near the door: a single emergency FLARE.");
-
         System.out.println("\n[E] Take the flare   [Q] Leave it");
         if (UserInput.choice("E", "Q").equals("E")) {
             if (player.inventory.add("Flare")) player.hasFlare = true;
         }
-
         System.out.println("\nOn a lower shelf, half-hidden under dust: an old GRENADE.");
         System.out.println("[E] Pick it up   [Q] Leave it alone");
         if (UserInput.choice("E", "Q").equals("E")) {
@@ -356,7 +351,6 @@ public class Main {
         if (!player.bunkerLockedRooms) {
             System.out.println("\nBehind a rack, you notice a second door -- unmarked, slightly recessed.");
             System.out.println("It opens easily. A small storage room. In the corner, a locked CHEST.");
-
             if (player.hasKeys) {
                 System.out.println("\nYour keys might open it. Try? [1] yes / [2] no");
                 if (UserInput.choice("1", "2").equals("1")) {
@@ -374,7 +368,6 @@ public class Main {
             System.out.println("\nYou notice a seam in the far wall where a second door might be --");
             System.out.println("but it's sealed flush. The locking mechanism engaged. It won't open.");
         }
-
         commonArea();
     }
 
@@ -383,16 +376,13 @@ public class Main {
         System.out.println("Overturned tables, a serving window gone dark, the ghost of old cooking in the air.");
         System.out.println("On one table, an open can of BEANS, still half-full.");
         System.out.println("[E] Eat the beans   [Q] Leave them");
-
         if (UserInput.choice("E", "Q").equals("E")) {
             System.out.println("\nYou eat the beans. They taste... fine. Better than fine.");
             System.out.println("Then your eyelids grow heavy. You try to stand -- and the room tilts.");
             System.out.println("You don't feel yourself hit the floor.");
             death("You never woke up. The beans were not what they seemed.");
         }
-
         System.out.println("\nA coil of ROPE hangs on a hook by the far door.");
-
         if (player.inventory.has("Rope")) {
             System.out.println("\nYou already carry rope. You knot them together --");
             System.out.println("twice the length, twice the reach.");
@@ -405,7 +395,6 @@ public class Main {
                 player.inventory.add("Rope");
             }
         }
-
         workshop();
     }
 
@@ -413,7 +402,6 @@ public class Main {
         System.out.println("\nBeyond the mess, a workshop: benches, tools rusted into their slots,");
         System.out.println("a pegboard with empty hooks. On one bench, a spare FLASHLIGHT sits in a cradle --");
         System.out.println("and beside it, a BATTERY, still sealed in its wrapper.");
-
         if (!player.inventory.has("Flashlight")) {
             System.out.println("\n[E] Take the flashlight   [Q] Leave it");
             if (UserInput.choice("E", "Q").equals("E")) {
@@ -433,12 +421,14 @@ public class Main {
             stairsToStage4();
         }
     }
+
     void elevatorCrash() {
         System.out.println("\nYou step into the elevator. The panel flickers when you touch it.");
         System.out.println("The car is dim and smells of old grease. It groans upward for three floors,");
         System.out.println("then shudders -- then drops.");
         death("Who would try to enter an old elevator without maintenance?");
     }
+
     void stairsToStage4() {
         System.out.println("\nYou take the stairs instead. They climb into darkness, and somewhere above,");
         System.out.println("cold air moves. The stairwell splits at a landing --");
@@ -454,7 +444,6 @@ public class Main {
         System.out.println("\nYou take the stairs down. The air grows colder with every step.");
         System.out.println("Near the bottom, a step gives way under your weight.");
         System.out.println("You pitch forward and hit the landing hard --");
-
         if (player.inventory.has("Water bottle")) {
             System.out.println("-- and hear a crack. The water bottle on your hip has split.");
             System.out.println("Water spreads across the concrete, gone before you can save it.");
@@ -464,11 +453,9 @@ public class Main {
             System.out.println("Your twisted leg takes the impact badly. The pain sharpens.");
         }
         System.out.println("You push yourself up. Nothing broken -- but something feels different.");
-
         System.out.println("\nYou're in a large room, darker than anywhere you've been.");
         System.out.println("From somewhere at the back, you hear it: water. Slow, steady water.");
         System.out.println("You cross the room toward the sound.");
-
         System.out.println("\nAt the far end, the wall has collapsed -- a broken gap leading into");
         System.out.println("a natural cave beyond. Cold, wet air breathes through the gap.");
         System.out.println("You step through.");
@@ -498,12 +485,10 @@ public class Main {
             System.out.println("\nNo flashlight. No flare. You walk into the dark with your hands out.");
             tooInjured = blindWalk(player.injured);
         }
-
         System.out.println("\nThe cave narrows, then opens. Ahead, at the end of the cave, real light.");
         System.out.println("You hurry forward -- and your foot catches on something unseen.");
         System.out.println("You go down hard into thick, cold mud. It's in your eyes, your mouth.");
         System.out.println("You can't see. You can't see anything.");
-
         if (player.canteenFilled) {
             System.out.println("\nYou remember the canteen at your hip. You pour water over your face,");
             System.out.println("blinking, wiping. The mud clears. The way out is right there.");
@@ -514,23 +499,35 @@ public class Main {
             System.out.println("hands scraping rock, turning the wrong way in the dark --");
             death("You walked deeper into the cave, and the cave kept you. They never found you.");
         }
-
         System.out.println("\nYou climb out of the mud and stumble into daylight.");
         System.out.println("You're on a cliff. Below, a long drop to a green valley.");
-
         if (tooInjured) {
             System.out.println("\nYou reach for the rope -- and your body simply won't answer.");
             System.out.println("You slide down against the rock and look out at the valley.");
             System.out.println("The sun is going down. It's beautiful, in a way.");
             death("You sat against the rock and watched the sundown. Peaceful. Quiet.");
         }
-
         if (state.loopDisabled) {
             System.out.println("\nYou could sit here. Watch the sundown. Close your eyes.");
             System.out.println("[Y] Sit and watch the sundown   [1] Continue");
             if (UserInput.choice("Y", "1").equals("Y")) {
                 System.out.println("\nYou sit against the rock. The sun sinks slow and red.");
                 System.out.println("The valley goes gold, then grey, then dark.");
+                if (player.hasDragonEgg){
+                    System.out.println("\nThe egg in your backpack grows warmer. Hotter.");
+                    System.out.println("You pull it out. The shell is cracking -- a web of fine gold lines.");
+                    System.out.println("The egg cracks and part of the shell falls out. a small nose pokes out.");
+                    System.out.println("Taking its first breaths, the small nose is covered in golden scales.");
+                    System.out.println("Then it starts pushing out more of it's body, the shell cracks more.");
+                    System.out.println("A small head pushes itself free. It's a small dragon, and its looking at you.");
+                    System.out.println("It blinks. Then pushes itself out of the egg, Their wings spread open");
+                    System.out.println("The dragon it's the size of your own torso, maybe bigger.");
+                    System.out.println("It looks at you, the dragon knows you.");
+                    System.out.println("You decided to name him Solarexus.");
+                    System.out.println("The dragon settles against you and closes his eyes.");
+                    System.out.println("The dragon is warm.");
+                    System.out.println("You now have a companion, maybe your journey won't be so lonely.");
+                }
                 System.out.println("You close your eyes.");
                 System.out.println("\n--- THE END ---");
                 System.out.println("(Thanks for playing this small project, and thanks to my friends");
@@ -538,29 +535,23 @@ public class Main {
                 System.exit(0);
             }
         }
-
         if (!player.hasRope()) {
             System.out.println("\nYou have no rope. But the valley is right there, and you can't stay.");
             System.out.println("You start to climb. The rock is loose. Your foot slips --");
             death("You fell. You didn't get back up.");
         }
-
         System.out.println("\nYou anchor your rope and climb down. The descent is long and hard,");
         System.out.println("but the rope holds. Your feet touch grass. You made it.");
-
         System.out.println("\nYou start walking. Hours pass. Then -- a sound. Rotors.");
         System.out.println("A helicopter sweeps low over the treeline, searching.");
-
         if (player.hasFlare) {
             System.out.println("\nYou have one flare left. You strike it and wave it overhead.");
             System.out.println("The helicopter banks. It sees you. It comes down.");
             System.out.println("\nThe rescuers have been trying to find you for days.");
             endingThanks("You were pulled aboard. Rescued. Alive.");
         }
-
         System.out.println("\nYou have no flare. The helicopter passes overhead and doesn't see you.");
         System.out.println("You'll have to walk. You head in the direction it came from.");
-
         if (player.hasBandages) {
             System.out.println("\nThe walk is brutal. Your leg gives out on a slope, and you fall badly --");
             System.out.println("but you have the bandages. You bind the wound and keep moving.");
@@ -592,7 +583,6 @@ public class Main {
         System.out.println("\nYou take the stairs up. They go on longer than they should.");
         System.out.println("Step after step after step. The air thins. Your legs burn.");
         System.out.println("You stop counting. The stairs seem endless.");
-
         System.out.println("\nYou're thirsty. Very thirsty.");
         if (player.canteenFilled) {
             System.out.println("You drink from the canteen. The water is warm but it helps.");
@@ -668,9 +658,7 @@ public class Main {
         System.out.println("\nThe depot opens into a long room. Artillery pieces line the walls,");
         System.out.println("their barrels pointed at firing ports. Through the ports, a town.");
         System.out.println("Far below. Far away.");
-
         System.out.println("\n[1] Continue down the room   [2] Try to escape via the ports");
-
         if (UserInput.choice("1", "2").equals("1")) {
             officerRoom();
         } else {
@@ -681,7 +669,6 @@ public class Main {
     void firingPortsEscape() {
         System.out.println("\nYou climb toward the nearest firing port. The drop is long.");
         System.out.println("You need rope. You need to be able to grip it.");
-
         if (player.dehydrated) {
             System.out.println("\nYou're too weak. Your grip fails. You fall.");
             death("The fall was longer than it should have been. No one found you.");
@@ -712,7 +699,6 @@ public class Main {
         System.out.println("\nAt the end of the room, a door. Behind it, a small office.");
         System.out.println("A skeleton sits in a chair behind a desk, wearing an officer's uniform.");
         System.out.println("The rank is unreadable. On the desk, a letter.");
-
         System.out.println("\n[1] Examine the skeleton   [2] Leave");
         if (UserInput.choice("1", "2").equals("2")) {
             artilleryShootingArea();
@@ -763,7 +749,6 @@ public class Main {
         System.out.println("Above the chair, the ceiling has cracked. Dust has settled on the officer's shoulders.");
         System.out.println("Something fell here. Once. A long time ago.");
         System.out.println("And behind the chair, half-buried under debris: a lever. It's pushed down.");
-
         System.out.println("\n[1] Pull the lever up   [2] Leave it");
         if (UserInput.choice("1", "2").equals("1")) {
             System.out.println("\nYou reach behind the chair and grip the lever. It's cold. It resists.");
@@ -781,14 +766,12 @@ public class Main {
             System.out.println("\nYou leave the lever as it is. The hum continues.");
             System.out.println("You step back into the artillery room.");
         }
-
         artilleryShootingArea();
     }
 
     void death(String epitaph) {
         System.out.println("\n--- THE END ---");
         System.out.println("(" + epitaph + ")");
-
         if (state.loopDisabled) {
             if (state.diedSinceDisable) {
                 System.out.println("\n(Thanks for playing.)");
@@ -801,7 +784,6 @@ public class Main {
                 return;
             }
         }
-
         state.onDeathLoop();
         startLoop();
     }
@@ -821,5 +803,24 @@ public class Main {
         System.out.println("(You survived. But you'll always wonder what you could have found.)");
         System.out.println("\n(Thanks for playing.)");
         System.exit(0);
+    }
+
+    void dragonEgg() {
+        System.out.println("\nYou don't go in. Not yet.");
+        System.out.println("Something glints at the edge of the cave mouth -- half-buried in moss.");
+        System.out.println("You brush it clean. It's an egg. The size of your fist. Its shell is");
+        System.out.println("covered in tiny scales, and it's warm. Warmer than it should be.");
+        System.out.println("It hums, faintly, when you touch it.");
+        System.out.println("\n[E] Take the egg   [Q] Leave it");
+        if (UserInput.choice("E", "Q").equals("E")) {
+            if (player.inventory.add("Dragon egg")) {
+                player.hasDragonEgg = true;
+                System.out.println("\nYou tuck the egg into your pack. It hums against your side.");
+            }
+        } else {
+            System.out.println("\nYou leave the egg where it lies. The forest is quiet.");
+        }
+        System.out.println("\nYou step into the cave.");
+        enterCave();
     }
 }
