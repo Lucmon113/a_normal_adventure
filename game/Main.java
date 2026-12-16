@@ -815,7 +815,7 @@ public class Main {
         if (UserInput.choice("E", "Q").equals("E")) {
             if (player.inventory.add("Dragon egg")) {
                 player.hasDragonEgg = true;
-                System.out.println("\nYou tuck the egg into your pack. It hums against your side.");
+                System.out.println("\nYou tuck the egg into your backpack. It hums against your side.");
             }
         } else {
             System.out.println("\nYou leave the egg where it lies. The forest is quiet.");
